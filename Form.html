@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From</title>
+    <style>
+                *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+
+        form{
+            background-color: aliceblue;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label{
+            font-weight: bold;
+        }
+
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .inp{
+            border-radius: 5px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .inp:hover{
+            transform: scale(1.05);
+        }
+
+        #btn{
+            background-color: rgb(101, 101, 213);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #btn:hover{
+            background-color: rgb(26, 83, 20);
+            transition: all 0.3s ease-in-out;
+        }
+
+        span{
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <form action="succesful.html"  onsubmit="return submitForm()">
+        <h1>Login Form</h1>
+
+        <label for="">Name</label> 
+        <input type="text" id="username" class="inp" placeholder="Enter Name">
+        <span id="msg1"></span> 
+
+          <br><br>
+
+        <label for="">Password</label>
+        <input type="password" id="userpassword" class="inp" placeholder="Enter Password">
+        <span id="msg2"></span>
+
+        <br><br>
+
+        <label for="">Email</label>
+        <input type="email" id="useremail" class="inp" placeholder="Enter Email">
+        <span id="msg3"></span>
+        
+        <br> <br>
+
+        <input type="submit" value="Submit" id="btn">
+    </form>
+    
+</body>
+<script>
+   function submitForm(){
+     let username = document.getElementById("username").value;
+    let userpassword = document.getElementById("userpassword").value;
+    let useremail = document.getElementById("useremail").value;
+
+    document.getElementById("msg1").innerHTML = "";
+    document.getElementById("msg2").innerHTML = "";
+    document.getElementById("msg3").innerHTML = "";
+
+    if(username==""){
+        document.getElementById("msg1").innerHTML = "Kindly enter the name";
+        return false;
+    };
+
+    if(userpassword==""){  
+        document.getElementById("msg2").innerHTML = "Kindly enter the Password";
+        return false;
+    }
+
+    if(useremail==""){
+        document.getElementById("msg3").innerHTML = "Kindly enter the Email";
+        return false;
+    }
+
+    alert("Form Submitted Successfully!");
+    return true;
+
+    
+   }
+</script>
+
+</html>
